@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salfia Bot – Free / Paid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD700;
+      --yellow-dark: #e6b800;
+      --black: #111;
+      --card-bg: #1a1a1a;
+      --border: 4px solid #111;
+      --radius: 18px;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      padding: 24px;
+    }
+
+    /* Title bar */
+    .title-bar {
+      background: #111;
+      border-radius: 12px;
+      padding: 14px 40px;
+      margin-bottom: 48px;
+      border: 4px solid #111;
+      box-shadow: 0 6px 0 #333;
+    }
+
+    .title-bar h1 {
+      font-family: 'Black Ops One', cursive;
+      color: white;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Cards container */
+    .cards {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 4px solid #111;
+      box-shadow: 0 8px 0 #333;
+      width: 260px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 #222;
+    }
+
+    .card-label {
+      background: var(--yellow);
+      border-radius: 10px;
+      border: 3px solid #111;
+      text-align: center;
+      padding: 10px 0;
+      font-family: 'Black Ops One', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #111;
+    }
+
+    .card-body {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 10px;
+    }
+
+    /* Paid card description box */
+    .paid-desc {
+      background: var(--yellow);
+      border-radius: 10px;
+      border: 3px solid #111;
+      padding: 18px 14px;
+      text-align: center;
+      font-family: 'Black Ops One', cursive;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      letter-spacing: 1px;
+      color: #111;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--yellow);
+      border: 3px solid #111;
+      border-radius: 10px;
+      padding: 14px 0;
+      font-family: 'Black Ops One', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      color: #111;
+      width: 100%;
+      box-shadow: 0 5px 0 #111;
+      transition: transform 0.1s, box-shadow 0.1s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--yellow-dark);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #111;
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--yellow);
+      border-radius: var(--radius);
+      border: 4px solid #111;
+      box-shadow: 0 10px 0 #333;
+      width: min(460px, 92vw);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: popIn 0.2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .modal-title {
+      background: var(--yellow);
+      border-radius: 10px;
+      border: 3px solid #111;
+      text-align: center;
+      padding: 14px;
+      font-family: 'Black Ops One', cursive;
+      font-size: 1.3rem;
+      color: #111;
+    }
+
+    .modal-body {
+      background: #b8950a;
+      border-radius: 10px;
+      border: 3px solid #111;
+      padding: 24px 20px;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    .modal-body a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .modal-close {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="title-bar">
+    <h1>Salfia Bot – Free / Paid</h1>
+  </div>
+
+  <div class="cards">
+    <!-- FREE card -->
+    <div class="card">
+      <div class="card-label">FREE</div>
+      <div class="card-body"></div>
+      <button class="btn" onclick="downloadFree()">OPEN AND COPY</button>
+    </div>
+
+    <!-- PAID card -->
+    <div class="card">
+      <div class="card-label">PAID</div>
+      <div class="paid-desc">
+        ROBUX 1000 -<br>
+        DISCORD NITRO GIFT<br>
+        1MONTH - 10 MONTHS
+      </div>
+      <div class="card-body"></div>
+      <button class="btn" onclick="openModal()">PAY</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal">
+      <div class="modal-title">Hello. Thanks for buying.</div>
+      <div class="modal-body">
+        Please make a ticket in<br>
+        <a href="https://discord.gg/ByfPc7VNdq" target="_blank">https://discord.gg/ByfPc7VNdq</a><br>
+        and we'll get you shortly with your payment.
+      </div>
+      <button class="btn modal-close" onclick="closeModal()">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    function downloadFree() {
+      const a = document.createElement('a');
+      a.href = 'SelfBotFREEedition.js';
+      a.download = 'SelfBotFREEedition.js';
+      a.target = '_self';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
